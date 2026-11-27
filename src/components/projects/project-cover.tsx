@@ -43,6 +43,7 @@ const BAYER = [
 
 // Immediate, project-specific posters also work without a 2D context or JS.
 const POSTERS: Record<string, string> = {
+  pocketosix: "  .--------------------------.\n  | o  o  o   [ > _ ]        |\n  +--------------------------+\n  | +--------+   +---------+ |\n  | | #####  |   | ####### | |\n  | | ====== |   | ####### | |\n  | | #####  |   +---------+ |\n  | | ====== |   | > _     | |\n  | | #####  |   | ======  | |\n  | +--------+   +---------+ |\n  | [ ] [ ] [ ]       [disk] |\n  '--------------------------'",
   holoterm: "           .:-=++=-:.\n       .+%@##++++##@%+.\n     :%@#+:        :+#@%:\n    =@%+.    .::.    .+%@=\n   +@%:   :+%@@@@%+:   :%@+\n   %@#   +@@+.  .+@@+   #@%\n   %@#   +@@+.  .+@@+   #@%\n   +@%:   :+%@@@@%+:   :%@+\n    =@%+.    .::.    .+%@=\n     :%@#+:        :+#@%:\n       .+%@##++++##@%+.\n           .:-=++=-:.",
   "Bobik-2B": "  .--------------------.\n  | ### ==== --        |\n  | ====== #### ===    |\n  '---.----------------'\n       '\n          .-----------------.\n          | ++++ #### ====  |\n          | ===== +++++ _   |\n          '-------------.---'\n                        '",
   "WEB-FL": "  |#| . . . . . . . | . . .\n  | | . ####. . . . | . . .\n  |#| . . . . ### . | . . .\n  | | . . . . . . . | ####.\n  |#| ####. . . . . | . . .\n  | | . . . ### . . | . . .\n  |#| . . . . . . . | . . .\n  | | ### . . . . . | . . .\n  +-----------------------+\n   /\\__/\\_/\\____/\\_/\\__",
@@ -491,7 +492,46 @@ function drawTerminal(f: AsciiField, t: number, px: number, py: number) {
 
 type Scene = (field: AsciiField, time: number, pointerX: number, pointerY: number) => void;
 
+function drawDesktop(f: AsciiField, t: number, px: number, py: number) {
+  const shift = px * 2;
+  // A browser page hosting a real guest desktop: chrome, tiled i3 windows, status bar.
+  f.box(7, 8, 146, 84, 0.7, 2);
+  for (let dot = 0; dot < 3; dot++) f.ellipse(14 + dot * 7, 16, 2.4, 2.4, dot ? 0.3 : 0.92, dot ? 2 : 1);
+  f.rect(34, 12.5, 74, 7, 0.3, 2);
+  f.ellipse(116, 16, 2.6, 2.6, 0.4, 2, 0.45);
+  f.line(7, 25, 153, 25, 0.5, 2);
+
+  // Master window: title bar, a document, a highlighted block.
+  const master = 11 + shift;
+  f.box(master, 31, 86, 51, 0.74, 2);
+  f.rect(master + 1, 32, 84, 6.5, 0.56, 2);
+  f.rect(master + 5, 33.5, 3.5, 3.5, 0.97, 0);
+  f.paragraphs(master + 6, 44, 74, 6, 5, 0.6);
+  f.paragraphs(master + 6, 44, 74, 2, 71, 0.95, 0);
+
+  // Two stacked windows on the right, the lower one is the terminal.
+  const side = 101 - shift;
+  f.box(side, 31, 45, 22, 0.68, 2);
+  f.rect(side + 1, 32, 43, 6.5, 0.52, 2);
+  f.paragraphs(side + 4, 42, 37, 1, 13, 0.56);
+
+  f.box(side, 57, 45, 25, 0.68, 2);
+  f.rect(side + 1, 58, 43, 6.5, 0.52, 2);
+  f.rect(side + 4, 67, 3, 2.4, 0.98, 0);
+  f.paragraphs(side + 9, 66.5, 32, 3, 29, 0.62);
+  f.rect(side + 4, 77, 12, 2.4, 0.9, 1);
+
+  // i3 status bar: one active workspace, a clock block on the right.
+  f.rect(8, 86, 144, 6, 0.16, 2);
+  for (let ws = 0; ws < 5; ws++) f.rect(12 + ws * 8, 87.5, 5, 3, ws === 2 ? 0.92 : 0.34, ws === 2 ? 0 : 2);
+  f.rect(126, 87.5, 22, 3, 0.3, 2);
+
+  // Guest cursor, drawn by the guest, not by CSS.
+  f.ellipse(95 + Math.sin(t * 0.6) * 2, 72 + py * 2, 1.8, 1.8, 0.98, 1);
+}
+
 const SCENES: Record<string, Scene> = {
+  pocketosix: drawDesktop,
   holoterm: drawTorus,
   "Bobik-2B": drawDialogue,
   "WEB-FL": drawPiano,

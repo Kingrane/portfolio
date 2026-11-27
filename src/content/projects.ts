@@ -25,6 +25,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "pocketosix",
+    description: "Настоящий Alpine Linux с Xorg и i3 прямо в браузере — через CheerpX, а не эмуляцию терминала. Десктоп и записываемый диск живут локально.",
+    tech: ["Next.js", "React", "TypeScript", "CheerpX", "Alpine Linux", "Xorg / i3"],
+    href: "https://pocketosix.vercel.app",
+    repo: "https://github.com/Kingrane/pocketosix",
+    group: "vibe",
+  },
+  {
     title: "Bobik-2B",
     description: "Русская чат-модель на базе Qwen, дообученная через Unsloth.",
     tech: ["Python", "Qwen3.5-2B", "Unsloth", "LoRA", "GGUF"],

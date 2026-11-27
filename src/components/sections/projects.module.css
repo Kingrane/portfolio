@@ -23,7 +23,8 @@
 
   .wide,
   .featured,
-  .small {
+  .small,
+  .hero {
     grid-column: span 6;
   }
 }
@@ -43,5 +44,22 @@
 
   .small {
     grid-column: span 4;
+  }
+
+  /* Hero: full-width card, the ASCII cover sits beside the text. */
+  .hero {
+    grid-column: span 12;
+  }
+
+  .hero > article {
+    flex-direction: row;
+  }
+
+  .hero > article > div:first-child {
+    flex: 0 0 56%;
+    width: 56%;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
   }
 }

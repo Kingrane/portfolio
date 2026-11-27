@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { vibeProjects } from "@/content/projects";
 import styles from "./projects.module.css";
 
-const featured = ["holoterm", "Bobik-2B", "WEB-FL", "qtxt"];
+const featured = ["pocketosix", "holoterm", "Bobik-2B", "WEB-FL", "qtxt"];
 
 // Presentation order can change; the visible index always belongs to the data.
 const projectEntries = vibeProjects
@@ -53,7 +53,7 @@ export function Projects() {
               Что <span className="whitespace-nowrap">я навайбкодил</span>
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-dim">
-              Вот 13 проектиков…
+              Вот 14 проектиков…
             </p>
           </div>
 
@@ -87,13 +87,14 @@ export function Projects() {
             <AnimatePresence initial={false} mode="popLayout">
               {visible.map(({ project, index }) => {
                 const isFeatured = featured.includes(project.title);
+                const hero = project.title === "pocketosix";
                 const wide = project.title === "holoterm" || project.title === "WEB-FL";
                 return (
                   <motion.div
                     key={project.title}
                     layout={!reduce}
                     layoutDependency={filter}
-                    className={`${styles.item} ${isFeatured ? (wide ? styles.wide : styles.featured) : styles.small}`}
+                    className={`${styles.item} ${hero ? styles.hero : isFeatured ? (wide ? styles.wide : styles.featured) : styles.small}`}
                     initial={reduce ? false : { opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
